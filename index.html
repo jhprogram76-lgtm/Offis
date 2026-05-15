@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EDB | Economía, Defensa y Bursátil</title>
+    <style>
+        /* ================= VARIABLES Y RESET ================= */
+        :root {
+            --bg-color: #fcfcfc;
+            --text-main: #1a1a1a;
+            --text-muted: #575757;
+            --primary-dark: #000000;
+            --accent-gray: #e0e0e0;
+            --border-color: #ededed;
+            --white: #ffffff;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+        img { max-width: 100%; height: auto; display: block; }
+
+        /* ================= NAVEGACIÓN ================= */
+        header {
+            background-color: var(--white);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.8rem 2rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.6rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            color: var(--primary-dark);
+        }
+
+        /* Logo generado en CSS/SVG */
+        .logo svg {
+            width: 38px;
+            height: 38px;
+            fill: var(--primary-dark);
+        }
+
+        .main-menu {
+            display: flex;
+            gap: 2.2rem;
+        }
+
+        .main-menu > li {
+            position: relative;
+        }
+
+        .main-menu > li > a {
+            font-weight: 600;
+            font-size: 0.95rem;
+            padding: 1rem 0;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .main-menu > li > a:hover {
+            color: var(--text-muted);
+        }
+
+        /* Menú Desplegable */
+        .dropdown {
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%) translateY(10px);
+            background: var(--white);
+            border: 1px solid var(--border-color);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            min-width: 220px;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            padding: 0.5rem 0;
+        }
+
+        .main-menu li:hover .dropdown {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .dropdown li a {
+            display: block;
+            padding: 0.8rem 1.5rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .dropdown li a:hover {
+            background: var(--accent-gray);
+            color: var(--primary-dark);
+        }
+
+        /* ================= TICKER BURSÁTIL ================= */
+        .ticker-wrap {
+            background: var(--primary-dark);
+            color: var(--white);
+            overflow: hidden;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid #333;
+        }
+
+        .ticker {
+            display: flex;
+            white-space: nowrap;
+            animation: ticker 30s linear infinite;
+        }
+
+        .ticker-item {
+            padding: 0 2.5rem;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .ticker-item span { margin-left: 8px; font-weight: 800;}
+        .up { color: #81c784; } /* Verde suave corporativo */
+        .down { color: #e57373; } /* Rojo suave corporativo */
+
+        @keyframes ticker {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-100%); }
+        }
+
+        /* ================= HERO SECTION ================= */
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            max-width: 1200px;
+            margin: 5rem auto;
+            gap: 4rem;
+            padding: 0 2rem;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem;
+            line-height: 1.1;
+            font-weight: 800;
+            letter-spacing: -2px;
+            margin-bottom: 1.8rem;
+        }
+
+        .hero-text p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+            max-width: 500px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--primary-dark);
+            color: var(--white);
+            padding: 1rem 2.5rem;
+            font-weight: 700;
+            font-size: 0.95rem;
+            border: 2px solid var(--primary-dark);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn:hover {
+            background: transparent;
+            color: var(--primary-dark);
+        }
+
+        .hero-img img {
+            width: 100%;
+            height: 480px;
+            object-fit: cover;
+            border-radius: 2px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        /* ================= HISTORIA DE LA EMPRESA ================= */
+        .history {
+            background: var(--white);
+            padding: 7rem 2rem;
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .history-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 4rem;
+            margin-bottom: 4rem;
+        }
+
+        .history h2 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            letter-spacing: -1.5px;
+        }
+
+        .history-content {
+            columns: 2;
+            column-gap: 3rem;
+            color: var(--text-muted);
+            text-align: justify;
+            font-size: 1.05rem;
+        }
+
+        .history-images {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .history-images img {
+            height: 300px;
+            width: 100%;
+            object-fit: cover;
+            border-radius: 2px;
+        }
+
+        /* ================= EQUIPO ================= */
+        .team {
+            max-width: 1200px;
+            margin: 7rem auto;
+            padding: 0 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.8rem;
+            font-weight: 800;
+            letter-spacing: -1.5px;
+            margin-bottom: 4rem;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .team-card {
+            background: var(--white);
+            border: 1px solid var(--border-color);
+            padding: 2.5rem;
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .team-card:hover {
+            box-shadow: 0 15px 30px rgba(0,0,0,0.05);
+            transform: translateY(-5px);
+            border-color: #d0d0d0;
+        }
+
+        .team-card img {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 1.5rem;
+            filter: grayscale(100%);
+            border: 4px solid var(--accent-gray);
+            transition: var(--transition);
+        }
+
+        .team-card:hover img {
+            filter: grayscale(0%);
+            border-color: var(--primary-dark);
+        }
+
+        .team-card h3 { font-size: 1.3rem; font-weight: 700; margin-bottom: 0.3rem; }
+        .team-card span { color: var(--text-muted); font-size: 0.9rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; display: block; margin-bottom: 1.2rem;}
+        .team-card p { font-size: 0.95rem; color: var(--text-muted); }
+
+        /* ================= COMENTARIOS / RESEÑAS ================= */
+        .reviews {
+            max-width: 1200px;
+            margin: 7rem auto;
+            padding: 0 2rem;
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .review-card {
+            background: var(--white);
+            padding: 2.5rem;
+            border: 1px solid var(--border-color);
+            position: relative;
+        }
+
+        .review-card::before {
+            content: "“";
+            font-size: 5rem;
+            color: var(--accent-gray);
+            position: absolute;
+            top: 10px;
+            left: 15px;
+            font-family: Georgia, serif;
+            line-height: 1;
+        }
+
+        .review-text {
+            position: relative;
+            z-index: 1;
+            color: var(--text-main);
+            font-size: 1rem;
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .stars {
+            color: #333; /* Estrellas oscuras, serias */
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .review-author {
+            font-weight: 700;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* ================= LOGIN ================= */
+        .login-section {
+            background: var(--primary-dark);
+            color: var(--white);
+            padding: 7rem 2rem;
+        }
+
+        .login-container {
+            max-width: 550px;
+            margin: 0 auto;
+            background: var(--white);
+            color: var(--text-main);
+            padding: 3.5rem;
+            border-radius: 2px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+        }
+
+        .login-tabs {
+            display: flex;
+            margin-bottom: 2.5rem;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 1rem;
+            border: none;
+            background: none;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            color: var(--text-muted);
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .tab-btn.active {
+            color: var(--primary-dark);
+            border-bottom: 2px solid var(--primary-dark);
+            margin-bottom: -2px;
+        }
+
+        .login-form {
+            display: none;
+            flex-direction: column;
+            gap: 1.8rem;
+        }
+
+        .login-form.active {
+            display: flex;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+
+        .form-group label {
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .form-group input {
+            padding: 1rem;
+            border: 1px solid var(--border-color);
+            border-radius: 0;
+            font-size: 1rem;
+            background: var(--bg-color);
+        }
+        .form-group input:focus {
+            outline: 2px solid var(--primary-dark);
+            border-color: transparent;
+        }
+
+        /* ================= FOOTER / CONTACTO ================= */
+        footer {
+            background: #111;
+            color: #aaa;
+            padding: 5rem 2rem 2rem;
+        }
+
+        .footer-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 4rem;
+            margin-bottom: 4rem;
+        }
+
+        .footer-col h4 {
+            font-size: 1rem;
+            margin-bottom: 1.8rem;
+            color: var(--white);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .footer-col ul {
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+            font-size: 0.95rem;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--white);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2.5rem;
+            border-top: 1px solid #222;
+            color: #666;
+            font-size: 0.85rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* ================= RESPONSIVE ================= */
+        @media (max-width: 992px) {
+            .hero { grid-template-columns: 1fr; text-align: center; margin: 3rem auto; }
+            .hero-text p { margin: 0 auto 2.5rem; }
+            .history-container { grid-template-columns: 1fr; gap: 2rem; }
+            .history-content { columns: 1; text-align: left; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .main-menu { display: none; } /* En tablet real requeriría menú hamburguesa */
+            .history-images { grid-template-columns: 1fr; }
+            .login-container { padding: 2rem; }
+            .section-title { font-size: 2.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ticker-wrap">
+        <div class="ticker">
+            <div class="ticker-item">IBEX 35: 11.234,50 <span class="up">▲ +0.45%</span></div>
+            <div class="ticker-item">S&P 500: 5.123,60 <span class="up">▲ +1.12%</span></div>
+            <div class="ticker-item">NASDAQ 100: 18.240,10 <span class="down">▼ -0.23%</span></div>
+            <div class="ticker-item">DOW JONES: 39.890,40 <span class="up">▲ +0.67%</span></div>
+            <div class="ticker-item">NIKKEI 225: 39.100,20 <span class="up">▲ +2.01%</span></div>
+            <div class="ticker-item">FTSE 100: 7.940,30 <span class="down">▼ -0.15%</span></div>
+            <div class="ticker-item">DAX 40: 18.050,80 <span class="up">▲ +0.33%</span></div>
+            <div class="ticker-item">EURO STOXX 50: 4.950,80 <span class="up">▲ +0.88%</span></div>
+            <div class="ticker-item">IBEX 35: 11.234,50 <span class="up">▲ +0.45%</span></div>
+            <div class="ticker-item">S&P 500: 5.123,60 <span class="up">▲ +1.12%</span></div>
+            <div class="ticker-item">NASDAQ 100: 18.240,10 <span class="down">▼ -0.23%</span></div>
+        </div>
+    </div>
+
+    <header>
+        <div class="nav-container">
+            <div class="logo">
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 15l-4-4 1.41-1.41L10 13.17l6.59-6.59L18 8l-8 8z"/>
+                </svg>
+                EDB
+            </div>
+            <nav>
+                <ul class="main-menu">
+                    <li><a href="#">Inicio</a></li>
+                    <li>
+                        <a href="#">Servicios ▾</a>
+                        <ul class="dropdown">
+                            <li><a href="#">Análisis Bursátil Avanzado</a></li>
+                            <li><a href="#">Gestión de Riesgos Corporativos</a></li>
+                            <li><a href="#">Inteligencia de Defensa Económica</a></li>
+                            <li><a href="#">Consultoría Estratégica</a></li>
+                        </ul>
+                    </li>
+                    <li>
+                        <a href="#">Mercados ▾</a>
+                        <ul class="dropdown">
+                            <li><a href="#">Renta Variable Global</a></li>
+                            <li><a href="#">Derivados y Futuros</a></li>
+                            <li><a href="#">Renta Fija Institucional</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#equipo">Comité</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-text">
+            <h1>Inteligencia Financiera y Defensa Patrimonial</h1>
+            <p>En EDB blindamos la rentabilidad de grandes capitales corporativos mediante análisis bursátil de precisión y protocolos de seguridad económica.</p>
+            <a href="#login" class="btn">Acceso Portal Privado</a>
+        </div>
+        <div class="hero-img">
+            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1200&auto=format&fit=crop" alt="Oficinas Centrales de EDB">
+        </div>
+    </section>
+
+    <section class="history">
+        <div class="history-container">
+            <div>
+                <h2>Nuestra Historia. El Estándar EDB.</h2>
+            </div>
+            <div class="history-content">
+                Fundada como respuesta a la creciente volatilidad de los mercados globales y las amenazas estructurales a las grandes corporaciones, **Economía, Defensa y Bursátil (EDB)** nació con una misión unificada: fusionar la agresividad del trading cuantitativo institucional con la impermeabilidad de la defensa corporativa. 
+                <br><br>
+                A lo largo de dos décadas, hemos desarrollado modelos financieros exclusivos para clientes institucionales y family offices de alto patrimonio. No operamos bajo supuestos; operamos bajo datos blindados. Nuestras instalaciones combinan mesas de operaciones de alta frecuencia con centros de inteligencia que monitorizan riesgos geopolíticos y económicos en tiempo real, garantizando que cada decisión bursátil esté protegida contra contingencias sistémicas. EDB no solo gestiona capital; defiende la soberanía económica de sus clientes.
+            </div>
+        </div>
+        
+        <div class="history-images">
+            <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=600&auto=format&fit=crop" alt="Reunión Directiva EDB">
+            <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=600&auto=format&fit=crop" alt="Análisis Cuantitativo de Gráficos">
+            <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=600&auto=format&fit=crop" alt="Tecnología y Seguridad de Datos">
+        </div>
+    </section>
+
+    <section id="equipo" class="team">
+        <h2 class="section-title">El Comité Estratégico</h2>
+        <div class="team-grid">
+            <div class="team-card">
+                <img src="https://i.pravatar.cc/150?img=68" alt="Alejandro Vargas">
+                <h3>Alejandro Vargas</h3>
+                <span>CEO & Head of Investment</span>
+                <p>25 años dirigiendo fondos de cobertura y estrategias macroeconómicas en la City de Londres.</p>
+            </div>
+            <div class="team-card">
+                <img src="https://i.pravatar.cc/150?img=47" alt="Dra. Elena Rivas">
+                <h3>Dra. Elena Rivas</h3>
+                <span>Directora de Análisis Cuantitativo</span>
+                <p>Especialista en algorítmica aplicada y modelos de predicción de volatilidad sistémica.</p>
+            </div>
+            <div class="team-card">
+                <img src="https://i.pravatar.cc/150?img=11" alt="Héctor Medina">
+                <h3>Héctor Medina</h3>
+                <span>Jefe de Defensa Corporativa</span>
+                <p>Ex-analista de inteligencia económica, responsable de blindar los activos y sistemas de EDB.</p>
+            </div>
+            <div class="team-card">
+                <img src="https://i.pravatar.cc/150?img=44" alt="Sofía Laurent">
+                <h3>Sofía Laurent</h3>
+                <span>Senior Trader (Derivados)</span>
+                <p>Experta en ejecución de coberturas complejas y operativa de alta frecuencia en índices globales.</p>
+            </div>
+            <div class="team-card">
+                <img src="https://i.pravatar.cc/150?img=14" alt="Víctor Blanco">
+                <h3>Víctor Blanco</h3>
+                <span>Auditor de Riesgos Globales</span>
+                <p>Controla el cumplimiento normativo internacional y la viabilidad técnica de las operaciones.</p>
+            </div>
+            <div class="team-card">
+                <img src="https://i.pravatar.cc/150?img=32" alt="Clara Montes">
+                <h3>Clara Montes</h3>
+                <span>Directora de Cuentas Institucionales</span>
+                <p>Gestiona la relación directa con corporaciones, garantizando la alineación de objetivos.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="reviews">
+        <h2 class="section-title">Resultados Avalados</h2>
+        <div class="reviews-grid">
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p class="review-text">La capacidad de EDB para anticipar la corrección del mercado y blindar nuestras posiciones de liquidez fue excepcional. Su rigor es absoluto.</p>
+                <p class="review-author">— Grupo Inversor Albatros</p>
+            </div>
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p class="review-text">No solo gestionan cartera, aseguran la información. En este nivel, la seguridad económica de EDB nos da una tranquilidad total.</p>
+                <p class="review-author">— CEO, TechGlobal Logistics</p>
+            </div>
+            <div class="review-card">
+                <div class="stars">★★★★☆</div>
+                <p class="review-text">Profesionalidad operativa impecable. Sus reportes macro geopolíticos son fundamentales para nuestra toma de decisiones.</p>
+                <p class="review-author">— Directora Financiera, AgroInd</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="login" class="login-section">
+        <h2 class="section-title" style="color:white; margin-bottom: 3rem;">Portal Transaccional</h2>
+        <div class="login-container">
+            <div class="login-tabs">
+                <button class="tab-btn active" onclick="switchTab('client')">Clientes Privados</button>
+                <button class="tab-btn" onclick="switchTab('company')">Hub Corporativo</button>
+            </div>
+
+            <form id="form-client" class="login-form active" onsubmit="event.preventDefault();">
+                <div class="form-group">
+                    <label>ID de Inversor</label>
+                    <input type="text" placeholder="Ej. EDB-7890-AC" required>
+                </div>
+                <div class="form-group">
+                    <label>Contraseña Acceso</label>
+                    <input type="password" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn" style="width: 100%; margin-top: 1rem;">Acceder a Cartera</button>
+            </form>
+
+            <form id="form-company" class="login-form" onsubmit="event.preventDefault();">
+                <div class="form-group">
+                    <label>Credencial Institucional</label>
+                    <input type="text" placeholder="Código CIF / LEI" required>
+                </div>
+                <div class="form-group">
+                    <label>Token de Seguridad (Clave Única)</label>
+                    <input type="password" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn" style="width: 100%; margin-top: 1rem;">Acceso Hub</button>
+            </form>
+        </div>
+    </section>
+
+    <footer id="contacto">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <div class="logo" style="color:white; margin-bottom: 1.5rem; font-size: 1.8rem;">
+                    <svg viewBox="0 0 24 24" fill="white">
+                        <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 15l-4-4 1.41-1.41L10 13.17l6.59-6.59L18 8l-8 8z"/>
+                    </svg>
+                    EDB
+                </div>
+                <p style="color: #888; font-size: 0.9rem; max-width: 300px;">Integridad en los mercados. Precisión en la defensa patrimonial corporativa.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Sede Central</h4>
+                <ul>
+                    <li>Paseo de la Castellana, 259, Planta 42</li>
+                    <li>Complejo CTBA</li>
+                    <li>28046 Madrid, España</li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contacto</h4>
+                <ul>
+                    <li>T. +34 910 123 456</li>
+                    <li>inversores@edb.es</li>
+                    <li>corporativo@edb.es</li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="#">Aviso Legal</a></li>
+                    <li><a href="#">Privacidad</a></li>
+                    <li><a href="#">Regulación CNMV</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 EDB - Economía, Defensa y Bursátil S.A. Todos los derechos reservados.
+        </div>
+    </footer>
+
+    <script>
+        // Función para cambiar entre el login de clientes y empresas
+        function switchTab(tab) {
+            // Eliminar clase active de todos los botones y formularios
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.login-form').forEach(form => form.classList.remove('active'));
+
+            // Activar los correctos
+            if(tab === 'client') {
+                document.querySelectorAll('.tab-btn')[0].classList.add('active');
+                document.getElementById('form-client').classList.add('active');
+            } else {
+                document.querySelectorAll('.tab-btn')[1].classList.add('active');
+                document.getElementById('form-company').classList.add('active');
+            }
+        }
+    </script>
+</body>
+</html>
